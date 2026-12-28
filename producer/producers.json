@@ -1,0 +1,30 @@
+[
+  {
+    "name": "transactions_producer",
+    "topic": "transactions",
+    "schema": "transaction.avsc",
+	  "key_field": "StoreR", 
+    "data_source": {
+      "type": "file",
+      "source": {
+        "location": "datafiles/transactions.csv",
+        "header": true,
+        "delimiter": ","
+      }
+    }
+  },
+  {
+    "name": "customers_producer",
+    "topic": "customers",
+    "schema": "customer.avsc",
+    "key_field": "BasketNum",
+    "data_source": {
+      "type": "file",
+      "source": {
+        "location": "datafiles/customers.csv",
+        "header": true,
+        "delimiter": ","
+      }
+    }
+  }
+]
